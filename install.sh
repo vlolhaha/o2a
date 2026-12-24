@@ -4,7 +4,7 @@
 set -eu
 
 VERSION="${O2A_VERSION:-v1.1.0}"
-BASE="https://github.com/Quan3s/opencode2api/releases/download/$VERSION"
+BASE="https://github.com/vlolhaha/o2a/releases/download/$VERSION"
 
 usage() {
   cat <<'EOF'

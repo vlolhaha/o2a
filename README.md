@@ -1,6 +1,6 @@
-# opencode2openai
+# o2a
 
-Repo: **https://github.com/Quan3s/opencode2api** (public)
+Repo: **https://github.com/vlolhaha/o2a** (public)
 
 App Python **không cần dependency** (`stdlib` của Python 3.10+) đứng giữa OpenCode và client OpenAI:
 client gửi request theo chuẩn **OpenAI Chat Completions / Responses**, app dịch sang API của OpenCode
@@ -26,7 +26,7 @@ runtime không cần Node).
 ## Chạy nhanh
 
 ```bash
-cd opencode2openai
+cd o2a
 cp .env.example .env        # chỉnh key + mode cho phù hợp
 python3 app.py              # mặc định http://0.0.0.0:8080
 ```
@@ -162,7 +162,7 @@ Thứ tự ưu tiên: **Go → Bun → `urllib`**.
   hoặc `O2A_BUN=...`.
 - **`urllib`:** chỉ khi không có helper nào; gần như chắc chắn bị `429`.
 
-**Binary có sẵn tại [GitHub Release v1.1.0](https://github.com/Quan3s/opencode2api/releases/tag/v1.1.0):**
+**Binary có sẵn tại [GitHub Release v1.1.0](https://github.com/vlolhaha/o2a/releases/tag/v1.1.0):**
 Linux (386/amd64/armv6/armv7/arm64), macOS (amd64/arm64), Windows (386/amd64/arm64),
 FreeBSD (386/amd64/arm64) và **Android thật** (armv7/arm64/x86/x64 — build `GOOS=android`
 bằng NDK r27c), kèm `SHA256SUMS.txt`.
@@ -179,7 +179,7 @@ Từ máy khác (Android/Termux, không cần git clone trước):
 
 ```bash
 curl -fsSL -o install.sh \
-  https://raw.githubusercontent.com/Quan3s/opencode2api/main/install.sh
+  https://raw.githubusercontent.com/vlolhaha/o2a/main/install.sh
 chmod +x install.sh
 ./install.sh                       # chọn o2a-tls-android-armv7 / arm64 / x86 / x64
 O2A_GO=$PWD/o2a-tls ./bin/o2a serve --port 8080
@@ -192,7 +192,7 @@ Tải thủ công nếu muốn:
 ```bash
 # Android 32-bit / Termux armv7l
 curl -fsSL -o o2a-tls \
-  https://github.com/Quan3s/opencode2api/releases/download/v1.1.0/o2a-tls-android-armv7
+  https://github.com/vlolhaha/o2a/releases/download/v1.1.0/o2a-tls-android-armv7
 chmod +x o2a-tls
 O2A_GO=$PWD/o2a-tls ./bin/o2a serve --port 8080
 ```
@@ -349,7 +349,7 @@ curl `32e4b8812cda0c0d50783b438492a769`.
 
 ### 1. Railway source deploy từ GitHub (auto deploy — khuyến nghị)
 
-Repo: https://github.com/Quan3s/opencode2api
+Repo: https://github.com/vlolhaha/o2a
 
 1. Railway Dashboard → **New Project** → **Deploy from GitHub repo** → chọn repo trên
    (cần cài GitHub App cho account/org chứa repo).
