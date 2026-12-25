@@ -162,7 +162,7 @@ Thứ tự ưu tiên: **Go → Bun → `urllib`**.
   hoặc `O2A_BUN=...`.
 - **`urllib`:** chỉ khi không có helper nào; gần như chắc chắn bị `429`.
 
-**Binary Go có sẵn tại [GitHub Release v1.1.1](https://github.com/vlolhaha/o2a/releases/tag/v1.1.1):**
+**Binary Go có sẵn tại [GitHub Release v1.1.2](https://github.com/vlolhaha/o2a/releases/tag/v1.1.2):**
 Linux (amd64/armv7/arm64) và Android/Termux (armv7/arm64), kèm `SHA256SUMS.txt`.
 Android dùng binary build native với NDK để phân giải DNS qua hệ thống Android.
 
@@ -184,14 +184,14 @@ chmod +x install.sh
 O2A_GO=$PWD/o2a-tls ./bin/o2a serve --port 8080
 ```
 
-Có thể chỉ định đích hoặc version: `./install.sh /data/o2a-tls`, `O2A_VERSION=v1.1.1 ./install.sh`.
+Có thể chỉ định đích hoặc version: `./install.sh /data/o2a-tls`, `O2A_VERSION=v1.1.2 ./install.sh`.
 
 Tải thủ công nếu muốn:
 
 ```bash
 # Android 32-bit / Termux armv7l
 curl -fsSL -o o2a-tls \
-  https://github.com/vlolhaha/o2a/releases/download/v1.1.1/o2a-tls-android-armv7
+  https://github.com/vlolhaha/o2a/releases/download/v1.1.2/o2a-tls-android-armv7
 chmod +x o2a-tls
 O2A_GO=$PWD/o2a-tls ./bin/o2a serve --port 8080
 ```
