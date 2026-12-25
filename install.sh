@@ -37,7 +37,8 @@ detect_platform() {
     Linux)
       if [ -d /data/data/com.termux ] || [ -n "${TERMUX_VERSION:-}" ] || \
          [ "$(uname -o 2>/dev/null || true)" = "Android" ]; then
-        PLATFORM=android
+        # Termux can run the static Linux helper; Android-native builds need an NDK.
+        PLATFORM=linux
       else
         PLATFORM=linux
       fi

@@ -162,10 +162,9 @@ Thứ tự ưu tiên: **Go → Bun → `urllib`**.
   hoặc `O2A_BUN=...`.
 - **`urllib`:** chỉ khi không có helper nào; gần như chắc chắn bị `429`.
 
-**Binary có sẵn tại [GitHub Release v1.1.0](https://github.com/vlolhaha/o2a/releases/tag/v1.1.0):**
-Linux (386/amd64/armv6/armv7/arm64), macOS (amd64/arm64), Windows (386/amd64/arm64),
-FreeBSD (386/amd64/arm64) và **Android thật** (armv7/arm64/x86/x64 — build `GOOS=android`
-bằng NDK r27c), kèm `SHA256SUMS.txt`.
+**Binary Go có sẵn tại [GitHub Release v1.1.0](https://github.com/vlolhaha/o2a/releases/tag/v1.1.0):**
+Linux (amd64/armv7/arm64), kèm `SHA256SUMS.txt`. Trên Android/Termux, installer dùng
+binary Linux tĩnh tương ứng; Go helper không cần Android NDK để chạy trong Termux.
 
 **Cách đơn giản nhất: `install.sh` tự detect OS/arch, tải đúng binary và verify SHA256.**
 
@@ -181,7 +180,7 @@ Từ máy khác (Android/Termux, không cần git clone trước):
 curl -fsSL -o install.sh \
   https://raw.githubusercontent.com/vlolhaha/o2a/main/install.sh
 chmod +x install.sh
-./install.sh                       # chọn o2a-tls-android-armv7 / arm64 / x86 / x64
+./install.sh                       # Termux tự chọn binary Linux tĩnh theo kiến trúc
 O2A_GO=$PWD/o2a-tls ./bin/o2a serve --port 8080
 ```
 
@@ -190,9 +189,9 @@ Có thể chỉ định đích hoặc version: `./install.sh /data/o2a-tls`, `O2
 Tải thủ công nếu muốn:
 
 ```bash
-# Android 32-bit / Termux armv7l
+# Android 32-bit / Termux armv7l (dùng binary Linux tĩnh)
 curl -fsSL -o o2a-tls \
-  https://github.com/vlolhaha/o2a/releases/download/v1.1.0/o2a-tls-android-armv7
+  https://github.com/vlolhaha/o2a/releases/download/v1.1.0/o2a-tls-linux-armv7
 chmod +x o2a-tls
 O2A_GO=$PWD/o2a-tls ./bin/o2a serve --port 8080
 ```
@@ -202,13 +201,13 @@ Tự build:
 ```bash
 cd assets/tls_http
 ./build.sh                                   # host hiện tại (tĩnh, CGO_ENABLED=0)
-GOOS=android GOARCH=arm ./build.sh /data/o2a-tls  # cần ANDROID_NDK_HOME, auto-detect /opt/android-sdk/ndk
+GOOS=android GOARCH=arm ./build.sh /data/o2a-tls  # cần Android NDK; Termux có thể dùng linux/arm
 ./build-all.sh ./dist                        # full 16 binary + SHA256SUMS.txt
 ```
 
 Các target desktop/server tĩnh (`CGO_ENABLED=0`) không cần libc/toolchain lúc chạy.
-Target Android dùng cgo + NDK, tự nhận qua `ANDROID_NDK_HOME` hoặc `$ANDROID_HOME/ndk`;
-thiếu NDK thì `build.sh` fallback sang binary linux tĩnh (vẫn chạy được trên Termux).
+Target Android-native dùng cgo + NDK, tự nhận qua `ANDROID_NDK_HOME` hoặc `$ANDROID_HOME/ndk`;
+thiếu NDK thì `build.sh` fallback sang binary Linux tĩnh (chạy được trên Termux).
 
 Bridge có thể gom SSE thành JSON hoặc passthrough SSE theo thời gian thực, kèm `usage`
 và `tool_calls` thật từ upstream.
