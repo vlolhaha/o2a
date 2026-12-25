@@ -3,7 +3,7 @@
 # Usage: ./install.sh [destination]   (or O2A_INSTALL_PATH=/path/to/o2a-tls ./install.sh)
 set -eu
 
-VERSION="${O2A_VERSION:-v1.1.0}"
+VERSION="${O2A_VERSION:-v1.1.1}"
 BASE="https://github.com/vlolhaha/o2a/releases/download/$VERSION"
 
 usage() {
@@ -14,7 +14,7 @@ Downloads the Go TLS helper binary matching this machine from the GitHub
 Release and verifies it against SHA256SUMS.txt.
 
 Environment:
-  O2A_VERSION        release tag (default: v1.1.0)
+  O2A_VERSION        release tag (default: v1.1.1)
   O2A_INSTALL_PATH   destination path (default: ./o2a-tls, or
                      assets/tls_http/o2a-tls when run inside the repo)
 EOF
@@ -37,8 +37,7 @@ detect_platform() {
     Linux)
       if [ -d /data/data/com.termux ] || [ -n "${TERMUX_VERSION:-}" ] || \
          [ "$(uname -o 2>/dev/null || true)" = "Android" ]; then
-        # Termux can run the static Linux helper; Android-native builds need an NDK.
-        PLATFORM=linux
+        PLATFORM=android
       else
         PLATFORM=linux
       fi

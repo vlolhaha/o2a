@@ -4,8 +4,7 @@
 #
 # Linux/macOS/Windows/FreeBSD use a static build (CGO_ENABLED=0).
 # GOOS=android needs cgo + NDK; set ANDROID_NDK_HOME (auto-detected under
-# /opt/android-sdk/ndk or $ANDROID_HOME/ndk). Without an NDK we fall back to
-# a static linux binary, which still runs on Android/Termux.
+# /opt/android-sdk/ndk or $ANDROID_HOME/ndk).
 set -eu
 cd "$(dirname "$0")"
 
@@ -40,8 +39,8 @@ if [ "$OS_IN" = "android" ]; then
     CC_BIN="$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin/$CC_NAME"
     CGO=1
   else
-    echo "note: no Android NDK found; using static linux target (works on Android)" >&2
-    OS_IN=linux
+    echo "error: Android builds require an NDK; set ANDROID_NDK_HOME" >&2
+    exit 1
   fi
 fi
 
